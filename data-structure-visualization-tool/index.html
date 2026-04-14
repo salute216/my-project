@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据结构可视化</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #43cbff, #9772fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.3);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tab.active {
+      background: white;
+      color: #9772fb;
+    }
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+      animation: fade 0.3s;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #9772fb;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #7a59d4;
+    }
+    .view {
+      background: rgba(255,255,255,0.4);
+      padding: 16px;
+      border-radius: 12px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .item {
+      background: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #333;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .tip {
+      color: white;
+      margin-top: 10px;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>数据结构可视化</h1>
+    <div class="tabs">
+      <button class="tab active" data-target="stack">栈 Stack</button>
+      <button class="tab" data-target="queue">队列 Queue</button>
+      <button class="tab" data-target="list">链表 LinkedList</button>
+    </div>
+
+    <!-- 栈 -->
+    <div class="panel active" id="stack">
+      <div class="input-group">
+        <input type="text" id="stackInput" placeholder="输入元素">
+        <button onclick="push()">入栈</button>
+        <button onclick="pop()">出栈</button>
+        <button onclick="clearStack()">清空</button>
+      </div>
+      <div class="view" id="stackView"></div>
+      <div class="tip" id="stackTip"></div>
+    </div>
+
+    <!-- 队列 -->
+    <div class="panel" id="queue">
+      <div class="input-group">
+        <input type="text" id="queueInput" placeholder="输入元素">
+        <button onclick="enqueue()">入队</button>
+        <button onclick="dequeue()">出队</button>
+        <button onclick="clearQueue()">清空</button>
+      </div>
+      <div class="view" id="queueView"></div>
+      <div class="tip" id="queueTip"></div>
+    </div>
+
+    <!-- 链表 -->
+    <div class="panel" id="list">
+      <div class="input-group">
+        <input type="text" id="listInput" placeholder="输入元素">
+        <button onclick="addNode()">添加</button>
+        <button onclick="delNode()">删除末尾</button>
+        <button onclick="clearList()">清空</button>
+      </div>
+      <div class="view" id="listView"></div>
+      <div class="tip" id="listTip"></div>
+    </div>
+  </div>
+
+  <script>
+    // 标签切换
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+
+    // 栈
+    let stack = [];
+    function renderStack() {
+      const v = document.getElementById('stackView');
+      v.innerHTML = stack.map(i => `<div class="item">${i}</div>`).join('');
+      document.getElementById('stackTip').innerText = stack.length ? `栈顶：${stack.at(-1)}` : '栈为空';
+    }
+    function push() {
+      const v = document.getElementById('stackInput').value.trim();
+      if (v) { stack.push(v); document.getElementById('stackInput').value = ''; renderStack(); }
+    }
+    function pop() { stack.pop(); renderStack(); }
+    function clearStack() { stack = []; renderStack(); }
+
+    // 队列
+    let queue = [];
+    function renderQueue() {
+      const v = document.getElementById('queueView');
+      v.innerHTML = queue.map(i => `<div class="item">${i}</div>`).join('');
+      document.getElementById('queueTip').innerText = queue.length ? `队首：${queue[0]} | 队尾：${queue.at(-1)}` : '队列为空';
+    }
+    function enqueue() {
+      const v = document.getElementById('queueInput').value.trim();
+      if (v) { queue.push(v); document.getElementById('queueInput').value = ''; renderQueue(); }
+    }
+    function dequeue() { queue.shift(); renderQueue(); }
+    function clearQueue() { queue = []; renderQueue(); }
+
+    // 链表
+    let list = [];
+    function renderList() {
+      const v = document.getElementById('listView');
+      v.innerHTML = list.map((i,idx) => `<div class="item">${idx+1}. ${i}</div>`).join(' → ');
+      document.getElementById('listTip').innerText = list.length ? `长度：${list.length}` : '链表为空';
+    }
+    function addNode() {
+      const v = document.getElementById('listInput').value.trim();
+      if (v) { list.push(v); document.getElementById('listInput').value = ''; renderList(); }
+    }
+    function delNode() { list.pop(); renderList(); }
+    function clearList() { list = []; renderList(); }
+  </script>
+</body>
+</html>

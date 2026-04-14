@@ -1,0 +1,325 @@
+/* 毛玻璃效果样式类 */
+
+.glass-card {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--card-radius);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-dark);
+  border-color: var(--glass-border-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    var(--glass-bg-light) 0%,
+    var(--glass-bg-dark) 100%
+  );
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--card-radius);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel:hover {
+  background: linear-gradient(
+    135deg,
+    var(--glass-bg-dark) 0%,
+    var(--glass-bg-light) 100%
+  );
+  border-color: var(--glass-border-dark);
+}
+
+.glass-input {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: all var(--transition-fast);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  background: var(--glass-bg-dark);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.glass-button {
+  background: linear-gradient(
+    135deg,
+    var(--glass-bg-light) 0%,
+    var(--glass-bg-dark) 100%
+  );
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: all var(--transition-fast);
+  font-weight: 500;
+}
+
+.glass-button:hover {
+  background: linear-gradient(
+    135deg,
+    var(--glass-bg-dark) 0%,
+    var(--glass-bg-light) 100%
+  );
+  border-color: var(--glass-border-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.glass-button:active {
+  transform: translateY(0);
+}
+
+.glass-button-primary {
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    rgba(170, 59, 255, 0.8) 100%
+  );
+  border-color: var(--accent-border);
+  color: white;
+}
+
+.glass-button-primary:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(170, 59, 255, 0.9) 0%,
+    var(--accent) 100%
+  );
+}
+
+.glass-modal {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--card-radius);
+  box-shadow: var(--glass-shadow);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-modal);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.glass-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: calc(var(--z-modal) - 10);
+}
+
+.glass-tooltip {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.875rem;
+  box-shadow: var(--glass-shadow);
+  z-index: var(--z-tooltip);
+  max-width: 200px;
+}
+
+.glass-dropdown {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  z-index: var(--z-dropdown);
+}
+
+.glass-dropdown-item {
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: all var(--transition-fast);
+  border-bottom: 1px solid var(--glass-border-light);
+}
+
+.glass-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.glass-dropdown-item:hover {
+  background: var(--glass-bg-dark);
+}
+
+.glass-notification {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  box-shadow: var(--glass-shadow);
+  z-index: var(--z-notification);
+  animation: slideInRight var(--transition-normal) forwards;
+}
+
+.glass-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-border-light) transparent;
+}
+
+.glass-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.glass-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.glass-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--glass-border-light);
+  border-radius: 4px;
+}
+
+.glass-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--glass-border-dark);
+}
+
+/* 毛玻璃背景层 */
+.glass-bg-layer {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-bg-layer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  z-index: -1;
+}
+
+/* 毛玻璃边框效果 */
+.glass-border-effect {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.glass-border-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  margin: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--glass-border-light),
+    var(--glass-border-dark)
+  );
+}
+
+/* 毛玻璃渐变文字效果 */
+.glass-text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-border)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 毛玻璃光泽效果 */
+.glass-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(30deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(30deg);
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .glass-card,
+  .glass-panel,
+  .glass-modal {
+    border-radius: var(--border-radius-md);
+  }
+
+  .glass-modal {
+    max-width: 95vw;
+    max-height: 95vh;
+  }
+}
+
+/* 浏览器兼容性回退 */
+@supports not (backdrop-filter: blur(10px)) {
+  .glass-card,
+  .glass-panel,
+  .glass-input,
+  .glass-button,
+  .glass-modal,
+  .glass-tooltip,
+  .glass-dropdown,
+  .glass-notification {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
